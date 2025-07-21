@@ -114,3 +114,9 @@ setopt HIST_FIND_NO_DUPS
 setopt EXTENDED_HISTORY
 
 fastfetch
+
+bindkey -r '^S'
+
+if command -v tmux &> /dev/null && [ -z "$TMUX" ]; then
+  tmux attach-session -t main || tmux new-session -s main
+fi
