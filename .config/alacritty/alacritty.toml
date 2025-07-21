@@ -1,0 +1,54 @@
+[env]
+TERM = "xterm-256color"
+
+[general]
+live_config_reload = true
+
+[window]
+dimensions = { columns = 120, lines = 35 }
+padding = { x = 10, y = 10 }
+dynamic_title = false
+title = "Terminal"
+startup_mode = "Maximized"
+
+[colors]
+selection = { text = "#000000", background = "#ffffff" }
+cursor = { text = "#000000", background = "#ffffff" }
+
+[colors.primary]
+foreground = "#ffffff"
+background = "#000000"
+
+[colors.normal]
+black = "#2e303e"
+red = "#e27878"
+green = "#b4be82"
+yellow = "#e3a86b"
+blue = "#84a0c6"
+magenta = "#a093c7"
+cyan = "#89b8c2"
+white = "#c6c8d1"
+
+[colors.bright]
+black = "#3f414f"
+red = "#ec8989"
+green = "#c1d18a"
+yellow = "#f0b87a"
+blue = "#91b4d8"
+magenta = "#b3a1e6"
+cyan = "#9acfe0"
+white = "#e0e2ea"
+
+[font]
+normal = { family = "CaskaydiaMono Nerd Font" }
+bold = { family = "CaskaydiaMono Nerd Font" }
+italic = { family = "CaskaydiaMono Nerd Font" }
+bold_italic = { family = "CaskaydiaMono Nerd Font" }
+
+[cursor]
+style = { shape = "Beam" }
+thickness = 0.20
+unfocused_hollow = false
+
+[mouse]
+hide_when_typing = true
