@@ -8,8 +8,7 @@ source $ZSH/oh-my-zsh.sh
 
 ZSH_AUTOSUGGEST_USE_ASYNC=1
 
-alias xx='exit'
-alias sybau='sudo pacman -Syu'
+alias sybau='yay -Syu'
 
 setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_SAVE_NO_DUPS

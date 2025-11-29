@@ -35,7 +35,7 @@
         "type": "users",
         "key": "{#00}│ {#92}Users       {#00}│",
         "myselfOnly": false,
-        "format": "{$1}{1}@{host-name}{/host-name}localhost{/}{?client-ip}  {#2}[IP:{client-ip}]{?}  [Login time: {login-time}]"
+        "format": "{$1}{1}@{host-name}{/host-name}localhost{/}{?client-ip}  {#2}[IP:{client-ip}]{?}  {#2}[Login time: {login-time}]"
       },
 
       {
@@ -46,7 +46,7 @@
       {
         "type": "host",
         "key": "{#00}│ {#93}Machine     {#00}│",
-        "format": "{$1}{name}  {#2}{version}"
+        "format": "{$1}{name}  {#2}[v{version}]"
       },
       {
         "type": "os",
