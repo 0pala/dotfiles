@@ -8,8 +8,6 @@ source $ZSH/oh-my-zsh.sh
 
 ZSH_AUTOSUGGEST_USE_ASYNC=1
 
-alias sybau='yay -Syu'
-
 setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_SAVE_NO_DUPS
 setopt HIST_FIND_NO_DUPS

@@ -3,3 +3,4 @@ export PATH="/usr/local/bin:$PATH"
 export PATH="$HOME/scripts:$PATH"
 export CHROME_EXECUTABLE=/usr/bin/google-chrome-stable
 export PATH="$PATH":"$HOME/.pub-cache/bin"
+. "$HOME/.cargo/env"
