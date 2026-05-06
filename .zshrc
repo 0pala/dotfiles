@@ -64,6 +64,8 @@ alias ls='ls --color'
 
 alias update='sudo pacman -Syyuu --noconfirm; yay -Syyuu --noconfirm'
 
+alias nessk='ssh -i .ssh/ssh-tunnel-nessk sononessunk@sononessunk.ddnsfree.com'
+
 eval "$(fzf --zsh)"
 
 #############
