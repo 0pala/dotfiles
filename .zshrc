@@ -33,7 +33,7 @@ zinit snippet OMZP::sudo
 zinit snippet OMZP::archlinux
 zinit snippet OMZP::command-not-found
 zinit snippet OMZ::lib/key-bindings.zsh
- 
+
 autoload -U compinit && compinit
 
 zinit cdreplay -q
@@ -61,6 +61,8 @@ zstyle ':completion:*' menu no
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 
 alias ls='ls --color'
+
+alias update='sudo pacman -Syyuu --noconfirm; yay -Syyuu --noconfirm'
 
 eval "$(fzf --zsh)"
 
