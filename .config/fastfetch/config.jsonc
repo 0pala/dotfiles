@@ -1,157 +1,125 @@
-// Modified from: 24.jsonc
 {
-    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-    "logo": {
-      "source": "~/.config/fastfetch/logo/ascii_mimikyu.txt",
-      "padding": {
-        //"top": 2,
-        "left": 5,
-        "right": 5
-      },
-      "color": {
-        "1": "white"
-      }
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "source": "~/.config/fastfetch/logo/ascii_mimikyu.txt",
+    "padding": {
+      "left": 5,
+      "right": 5
     },
-    "display": {
-      "separator": " ",
-      "constants": [
-        // CONSTANT {$1} - VERTICAL BARS AT START AND 75th CHARACTERS FORWARD AND BACKWARD
-        "\u001b[80m│                                                            │\u001b[60D\u001b[80m"
-      ]
-    },
-    "modules": [
-      // CUSTOM - Top UI bar
-      {
-        "type": "custom",
-        "key": "{#00}╭ Keys ───────╮",
-        "format": "{#00}╭ Values ────────────────────────────────────────────────────╮",
-      },
-      {
-        "type": "title",
-        "key": "{#00}│ {#92}User        {#00}│",
-        "format": "{$1}{user-name}  {#2}[{home-dir}]"
-      },
-      {
-        "type": "users",
-        "key": "{#00}│ {#92}Users       {#00}│",
-        "myselfOnly": false,
-        "format": "{$1}{1}@{host-name}{/host-name}localhost{/}{?client-ip}  {#2}[Login time: {login-time}]"
-      },
-
-      {
-        "type": "title",
-        "key": "{#00}│ {#92}Host        {#00}│",
-        "format": "{$1}{host-name}"
-      },
-      {
-        "type": "host",
-        "key": "{#00}│ {#93}Machine     {#00}│",
-        "format": "{$1}{name}  {#2}[v{version}]"
-      },
-      {
-        "type": "os",
-        "key": "{#00}│ {#93}OS          {#00}│",
-        "format": "{$1}{?pretty-name}{pretty-name}{?}{/pretty-name}{name}{/} {codename}  {#2}[v{version}] [{arch}]"
-      },
-      {
-        "type": "kernel",
-        "key": "{#00}│ {#93}Kernel      {#00}│",
-        "format": "{$1}{sysname}  {#2}[v{release}]"
-      },
-      {
-        "type": "cpu",
-        "key": "{#00}│ {#91}CPU         {#00}│",
-        "showPeCoreCount": true,
-        "temp": true,
-        "format": "{$1}{name}  {#2}[C:{core-types}] [{freq-max}]"
-      },
-      {
-        "type": "gpu",
-        "key": "{#00}│ {#91}GPU         {#00}│",
-        "detectionMethod": "auto",
-        "driverSpecific": true,
-        "format": "{$1}{name}  {#2}[C:{core-count}]{?frequency} [{frequency}]{?} {#2}[{type}]"
-      },
-      {
-        "type": "memory",
-        "key": "{#00}│ {#91}Memory      {#00}│",
-        "format": "{$1}{used} / {total} ({percentage})"
-      },
-      //{
-      //  "type": "disk",
-      //  "key": "{#00}│ {#91}Disk        {#00}│",
-      //  "format": "{$1}{size-used} / {size-total} ({size-percentage})"
-      //},
-      {
-        "type": "poweradapter",
-        "key": "{#00}│ {#91}Power       {#00}│",
-        "format": "{$1}{name}"
-      },
-      {
-        "type": "terminal",
-        "key": "{#00}│ {#95}Terminal    {#00}│",
-        "format": "{$1}{pretty-name}  {#2}[{version}] [PID:{pid}]"
-      },
-      {
-        "type": "shell",
-        "key": "{#00}│ {#95}Shell       {#00}│",
-        "format": "{$1}{pretty-name}  {#2}[v{version}] [PID:{pid}]"
-      },
-      {
-        // localip IPv4
-        "type": "localip",
-        "key": "{#00}│ {#94}Local IPv4  {#00}│",
-        "showPrefixLen": true,
-        "showIpv4": true,
-        "showIpv6": false,
-        "showMtu": true,
-        "format": "{$1}{ifname}: {ipv4}  {#2}[MTU:{mtu}]"
-      },
-      {
-        // localip IPv6
-        "type": "localip",
-        "key": "{#00}│ {#94}Local IPv6  {#00}│",
-        "showPrefixLen": true,
-        "showIpv4": false,
-        "showIpv6": true,
-        "showMtu": true,
-        "format": "{$1}{ifname}: {ipv6}  {#2}[MTU:{mtu}]"
-      },
-      {
-        "type": "publicip",
-        "key": "{#00}│ {#94}Public IPv4 {#00}│",
-        "ipv6": false,
-        "format": "{$1}{ip}  {#2}[{location}]"
-      },
-      {
-        "type": "publicip",
-        "key": "{#00}│ {#94}Public IPv6 {#00}│",
-        "ipv6": true,
-        "format": "{$1}{ip}  {#2}[{location}]"
-      },
-      // CUSTOM - Button UI bar
-      {
-        "type": "custom",
-        "key": "{#00}╰─────────────╯",
-        "format": "{#00}╰────────────────────────────────────────────────────────────╯",
-      },
-      "break",
-      {
-        "type": "custom",
-        "key": " ",
-        "format": "{#00}╭ Colors ──────────────────────────╮",
-      },
-      {
-        "type": "custom",
-        "format": "{#00}│ {#40}    {#41}    {#42}    {#43}    {#44}    {#45}    {#46}    {#47}    {#}{#00} │",
-      },
-      {
-        "type": "custom",
-        "format": "{#00}│ {#100}    {#101}    {#102}    {#103}    {#104}    {#105}    {#106}    {#107}    {#}{#00} │",
-      },
-      {
-        "type": "custom",
-        "format": "{#00}╰──────────────────────────────────╯",
-      },
+    "color": {
+      "1": "white"
+    }
+  },
+  "display": {
+    "separator": " ",
+    "constants": [
+      "\u001b[101G\u001b[94m│\u001b[0m\u001b[1G",
+      "\u001b[101G\u001b[91m│\u001b[0m\u001b[1G",
+      "\u001b[101G\u001b[92m│\u001b[0m\u001b[1G",
     ]
-  }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "",
+    },
+    {
+      "type": "custom",
+      "key": "{#94}╭ System",
+      "format": "{#94}───────────────────────────────────────────────────╮",
+    },
+    {
+      "type": "os",
+      "key": "{#94}│ ├─ OS       {#00}",
+      "format": "{?pretty-name}{pretty-name}{?}{/pretty-name}{name}{/}  {#2}[{arch}] {#00}{$1}"
+    },
+    {
+      "type": "kernel",
+      "key": "{#94}│ ├─ Kernel   {#00}",
+      "format": "{sysname}  {#2}[v{release}] {#00}{$1}"
+    },
+    {
+      "type": "terminal",
+      "key": "{#94}│ ├─ Terminal {#00}",
+      "format": "{pretty-name}  {#2}[{version}] {#00}{$1}"
+    },
+    {
+      "type": "shell",
+      "key": "{#94}│ └─ Shell    {#00}",
+      "format": "{pretty-name}  {#2}[v{version}] {#00}{$1}"
+    },
+    {
+      "type": "custom",
+      "format": "{#94}╰───────────────────────────────────────────────────────────╯",
+    },
+
+    "break",
+
+    {
+      "type": "custom",
+      "key": "{#91}╭ Hardware",
+      "format": "{#91}─────────────────────────────────────────────────╮",
+    },
+    {
+      "type": "host",
+      "key": "{#91}│ ├─ Device   {#00}",
+      "format": "{name} {#00}{$2}"
+    },
+    {
+      "type": "command",
+      "key": "{#91}│ ├─ CPU      {#00}",
+      "shell": "bash",
+      "text": "grep -m1 'model name' /proc/cpuinfo | sed 's/.*: //; s/(R)//g; s/(TM)//g; s/[0-9]*th Gen //; s/  */ /g; s/^ //; s/ $//' | awk -v cores=$(grep '^cpu cores' /proc/cpuinfo | head -1 | awk '{print $NF}') -v threads=$(grep -c '^processor' /proc/cpuinfo) '{printf \"%-32s\u001b[2m[C:%s] [T:%s]\u001b[0m  \u001b[91m│\u001b[0m\\n\", $0, cores, threads}'"
+    },
+    // {
+    //   "type": "cpu",
+    //   "key": "{#91}│ ├─ CPU      {#00}",
+    //   "showPeCoreCount": true,
+    //   "temp": true,
+    //   "format": "{$1}{name}  {#2}[C:{core-types}]"
+    // },
+    {
+      "type": "gpu",
+      "key": "{#91}│ ├─ GPU      {#00}",
+      "detectionMethod": "auto",
+      "driverSpecific": true,
+      "format": "{name}  {#2}[C:{core-count}]{?frequency} [{frequency}]{?} {#00}{$2}"
+    },
+    {
+      "type": "memory",
+      "key": "{#91}│ └─ Memory   {#00}",
+      "format": "{used} / {total} ({percentage}) {#00}{$2}"
+    },
+    {
+      "type": "custom",
+      "format": "{#91}╰───────────────────────────────────────────────────────────╯",
+    },
+    
+    "break",
+
+    {
+      "type": "custom",
+      "key": "{#92}╭ Network",
+      "format": "{#92}──────────────────────────────────────────────────╮",
+    },
+    {
+      "type": "localip",
+      "key": "{#92}│ ├─ Local    {#00}",
+      "showPrefixLen": true,
+      "showIpv4": true,
+      "showIpv6": false,
+      "showMtu": true,
+      "format": "{ifname}:{ipv4}  {#2}[IPv4] {#00}{$3}"
+    },
+    {
+      "type": "publicip",
+      "key": "{#92}│ └─ Public   {#00}",
+      "ipv6": false,
+      "format": "{ip}  {#2}[{location}] [IPv4] {#00}{$3}"
+    },
+    {
+      "type": "custom",
+      "format": "{#92}╰───────────────────────────────────────────────────────────╯",
+    },
+  ]
+}
