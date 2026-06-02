@@ -1,3 +1,5 @@
+MenuBar=Disabled
+
 [DetailsMode]
 PreviewSize=32
 
@@ -12,6 +14,9 @@ Places Icons Static Size=22
 
 [MainWindow]
 MenuBar=Disabled
+
+[MainWindow][Toolbar mainToolBar]
+ToolButtonStyle=IconOnly
 
 [PreviewSettings]
 Plugins=audiothumbnail,exrthumbnail,cursorthumbnail,opendocumentthumbnail,kraorathumbnail,windowsimagethumbnail,directorythumbnail,appimagethumbnail,svgthumbnail,comicbookthumbnail,windowsexethumbnail,ebookthumbnail,fontthumbnail,djvuthumbnail,jpegthumbnail,imagethumbnail,glycin-jxl,glycin-heif,glycin-svg,glycin-image-rs
