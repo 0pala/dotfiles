@@ -20,4 +20,3 @@ if [[ -d "/opt/gbdk" ]]; then
     export PATH=$PATH:/opt/gbdk/bin
 fi
 
-. "$HOME/.cargo/env"
