@@ -34,8 +34,6 @@ zinit snippet OMZP::archlinux
 zinit snippet OMZP::command-not-found
 zinit snippet OMZ::lib/key-bindings.zsh
 
-# autoload -U compinit && compinit
-
 zinit cdreplay -q
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
@@ -49,10 +47,8 @@ HISTSIZE=100000
 HISTFILE=~/.zsh_history
 SAVEHIST=$HISTSIZE
 HISTDUP=erase
-
 setopt append_history
 setopt share_history
-
 setopt hist_ignore_space
 setopt hist_ignore_all_dups
 setopt hist_find_no_dups
@@ -65,10 +61,8 @@ zstyle ':completion:*' list-colors '${(s.:.)LS_COLORS}'
 zstyle ':completion:*' menu no
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 
-alias ls='ls --color'
-
-alias update='sudo pacman -Syu --noconfirm; paru -Sua --noconfirm'
-
+alias ls='ls --color -1'
+alias update='sudo pacman -Syu --noconfirm && paru -Sua --noconfirm'
 alias nessk='ssh -i  ~/.ssh/ssh-tunnel-nessk sononessunk@sononessunk.ddnsfree.com'
 
 eval "$(fzf --zsh)"
@@ -77,42 +71,59 @@ eval "$(fzf --zsh)"
 # FUNCTIONS #
 #############
 
-function tm() {
+tm() {
   if [ "$TERM_PROGRAM" != "vscode" ] && command -v tmux &> /dev/null && [ -z "$TMUX" ]; then
     tmux attach-session -t main || tmux new-session -s main
   fi
 }
 
-function y() {
+y() {
   local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-  yazi "$@" --cwd-file="$tmp"
+  command yazi "$@" --cwd-file="$tmp"
   IFS= read -r -d '' cwd < "$tmp"
-  [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
-  rm -f -- "$tmp"
-  echo -ne "\e[5 q"
+  [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+  command rm -f -- "$tmp"
 }
 
-function adbscr() {
+adbscr() {
   local host="${1:-${IP:-192.168.1.100}}"
   local port out
+
   if ! command -v nmap >/dev/null 2>&1; then
-    echo "Error: nmap not installed"
+    echo "Error: nmap not installed" >&2
     return 1
   fi
-  # Scansiona porte e leggi una per volta; -Pn evita il ping, -T4 velocizza, --open mostra solo porte aperte
+
+  adb start-server >/dev/null 2>&1
+
+  echo "Scanning $host for open ports..."
+
   while read -r port; do
-    [ -z "$port" ] && continue
+    [[ -z "$port" ]] && continue
+
     printf "Trying %s:%s" "$host" "$port"
-    out=$(timeout 6 adb connect "$host:$port" 2>&1) || true
+
+    out=$(timeout 3 adb connect "$host:$port" 2>&1) || true
+
     if printf '%s' "$out" | grep -qiE 'connected to|already connected to'; then
-      echo " - Connected"
-      # mirror.sh
+      echo " | Connected"
+
+      if [ "$port" != "5555" ]; then
+        echo "Switching device to permanent port 5555..."
+        
+        adb -s "$host:$port" tcpip 5555 >/dev/null 2>&1
+        sleep 1
+        
+        adb connect "$host:5555" >/dev/null 2>&1
+        adb disconnect "$host:$port" >/dev/null 2>&1
+      fi
       return 0
     else
-      echo " - Failed"
+      echo " | Failed"
       adb disconnect "$host:$port" >/dev/null 2>&1 || true
     fi
-  done < <(nmap "$host" -p- --open -Pn -T4 2>/dev/null | awk '/\/tcp/ {print $1}')
-  echo "Check Debug Wireless, none of the available ports are ADB"
+  done < <(nmap "$host" -p 5555,30000-50000 --open -Pn -T4 2>/dev/null | awk -F'/' '/\/tcp/ {print $1}')
+
+  echo "Error: Wireless Debugging active? None of the open ports responded to ADB."
   return 2
 }
