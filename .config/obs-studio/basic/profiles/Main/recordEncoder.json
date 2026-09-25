@@ -1,1 +1,1 @@
-{"rate_control":"CQP","cqp":20,"keyint_sec":2,"bframes":2,"latency":"ultra-low"}
+{"rate_control":"CQP","cqp":15,"keyint_sec":2,"latency":"ultra-low","bframes":2}
