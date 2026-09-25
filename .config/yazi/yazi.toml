@@ -4,12 +4,11 @@ show_symlink = true
 
 [opener]
 play = [
-	{ run = 'xdg-open "$@"', orphan = true, for = "unix" },
+    { run = "xdg-open %s", orphan = true, for = "unix" },
 ]
 edit = [
-	{ run = 'nano "$@"', block = true, for = "unix" },
+    { run = "nano %s", block = true, for = "unix" },
 ]
 open = [
-	{ run = 'xdg-open "$@"', desc = "Open" },
+    { run = "xdg-open %s", desc = "Open" },
 ]
-

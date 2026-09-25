@@ -63,6 +63,7 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 
 alias ls='ls --color -1'
 alias update='sudo pacman -Syu --noconfirm && paru -Sua --noconfirm'
+alias orphans='sudo pacman -Rns $(pacman -Qdtq) --noconfirm; paru -Rns $(paru -Qdtq) --noconfirm'
 alias nessk='ssh -i  ~/.ssh/ssh-tunnel-nessk sononessunk@sononessunk.ddnsfree.com'
 
 eval "$(fzf --zsh)"
@@ -127,3 +128,6 @@ adbscr() {
   echo "Error: Wireless Debugging active? None of the open ports responded to ADB."
   return 2
 }
+
+# Unity CLI
+case ":${PATH}:" in *:"$HOME/.local/bin":*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
