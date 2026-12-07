@@ -1,19 +1,114 @@
-@import "tokens/colors.css";
-@import "tokens/state.css";
-@import "tokens/workspace.css";
-@import "tokens/widget.css";
-@import "tokens/batt-clock.css";
-@import "tokens/slider.css";
-
 * {
-  margin: 0;
-  padding: 0;
-  min-height: 0px;
-  border: none;
-  border-radius: 0;
-  font-family: "JetBrainsMono Nerd Font";
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    min-height: 0;
 }
 
 window#waybar {
-  background: transparent;
+    background-color: transparent;
+}
+
+/* Base Style */
+#tray,
+#clock,
+#pulseaudio,
+#bluetooth,
+#network,
+#battery,
+#custom-launcher,
+#custom-notification {
+    background-color: #242424;
+    padding: 2px 10px;
+    margin: 2px 3px;
+    border-radius: 8px;
+    color: #dcdcdc;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#custom-launcher:hover,
+#pulseaudio:hover,
+#bluetooth:hover,
+#network:hover,
+#custom-notification:hover {
+    background-color: #333333;
+    color: #ffffff;
+}
+
+/* Arch Icon */
+#custom-launcher {
+    color: #ffffff;
+    font-size: 14px;
+    padding: 2px 12px 2px 9px;
+}
+
+#custom-notification {
+    padding: 2px 11px 2px 9px;
+}
+
+/* Workspaces */
+#workspaces {
+    background-color: transparent;
+    padding: 0px;
+    margin: 2px 3px;
+}
+
+#workspaces button {
+    padding: 2px 9px;
+    margin: 0 2px;
+    border-radius: 8px;
+    color: #707070;
+    background-color: #242424;
+    transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+    background-color: #333333;
+    color: #dcdcdc;
+}
+
+#workspaces button.active {
+    color: #dcdcdc;
+}
+
+#workspaces button.urgent {
+    background-color: #e06c75;
+    color: #121212;
+}
+
+/* Module Colors */
+#clock {
+    color: #e0e0e0;
+}
+
+#pulseaudio.muted,
+#network.disconnected {
+    color: #707070;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #98c379;
+}
+
+#battery.warning:not(.charging) {
+    color: #e5c07b;
+}
+
+#battery.critical:not(.charging) {
+    background-color: #e06c75;
+    color: #121212;
+}
+
+tooltip {
+    background-color: #242424;
+    border: 1px solid #383838;
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: #dcdcdc;
+    padding: 4px 8px;
 }
