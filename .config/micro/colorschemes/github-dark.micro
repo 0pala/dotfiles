@@ -18,12 +18,10 @@ color-link underlined "underline #58a6ff"
 color-link error "bold #f85149"
 color-link todo "bold #d29922"
 
-# Diff e Git
 color-link diff-added "#3fb950"
 color-link diff-modified "#d29922"
 color-link diff-deleted "#f85149"
 
-# Interfaccia (barra di stato, tab, numeri di riga, selezione)
 color-link statusline "#e6edf3,#161b22"
 color-link tabbar "#8b949e,#010409"
 color-link indent-char "#30363d"
