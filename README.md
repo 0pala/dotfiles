@@ -105,4 +105,4 @@ Feel free to explore, reuse and adapt anything you find useful.
 
 ---
 
-**Made with 🐱 by [@0pala](https://github.com/0pala)**
+**Made with 😼 by [0pala](https://github.com/0pala)**
